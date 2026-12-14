@@ -1,0 +1,6 @@
+{
+  "name": "HọcLiệu 5512 — Hệ thống Soạn giảng & Học tập Tin học THPT",
+  "description": "Ứng dụng web giáo dục chuẩn Công văn 5512/BGDĐT-GDTrH cho giáo viên và học sinh Tin học THPT với bộ đọc tài liệu đa định dạng, xuất giáo án .doc, mô phỏng thuật toán từng bước, Auto Audio tiếng Việt và trắc nghiệm có gợi ý.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
