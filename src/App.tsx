@@ -10,7 +10,6 @@ import {
   ChevronRight,
   ChevronUp,
   ClipboardCheck,
-  Code2,
   Download,
   ExternalLink,
   Eye,
@@ -43,7 +42,7 @@ type AppMode = 'teacher' | 'student' | 'sdd';
 type TeacherSubTab = 'plan5512' | 'solutions';
 type SddSectionTab = 'constitution' | 'spec' | 'plan' | 'tasks' | 'tests';
 type TestStatus = 'pending' | 'passed' | 'failed';
-type SimulationKind = 'for-loop' | 'binary-search' | 'document-flow';
+type SimulationKind = 'for-loop' | 'document-flow';
 
 interface ActivityOrganization {
   step1Transfer: string;
@@ -148,9 +147,8 @@ interface SddTestCase {
 // ============================================================================
 
 const FOR_LOOP_IMAGE = '/src/assets/images/cs_loop_for_diagram_1797220780539.jpg';
-const BINARY_SEARCH_IMAGE = '/src/assets/images/cs_binary_search_diagram_1797220778949.jpg';
 
-const SAMPLE_LESSONS: Record<'for-loop' | 'binary-search', LessonData> = {
+const SAMPLE_LESSONS: Record<'for-loop', LessonData> = {
   'for-loop': {
     id: 'sample-for-loop',
     title: 'Tin học 10 – Bài 20: Câu lệnh lặp For (Chủ đề 5)',
@@ -350,227 +348,14 @@ print("Tổng các ước của", n, "là:", tong_uoc)
       ],
     },
   },
-  'binary-search': {
-    id: 'sample-binary-search',
-    title: 'Tin học 11 – Bài 19: Bài toán tìm kiếm (Tìm kiếm nhị phân)',
-    subject: 'Tin học (Định hướng KHMT)',
-    grade: 'Lớp 11',
-    textbook: 'Kết nối tri thức với cuộc sống',
-    duration: '45 phút',
-    sourceLabel: 'SGK Tin học 11 KNTT · Chủ đề 6 · Bài 19',
-    simulationKind: 'binary-search',
-    illustrationUrl: BINARY_SEARCH_IMAGE,
-    illustrationCaption:
-      'Sơ đồ thuật toán tìm kiếm nhị phân cập nhật left, right và mid = (left + right) // 2 trên dãy đã sắp xếp.',
-    generalObjectives: {
-      knowledge:
-        'Hiểu được điều kiện áp dụng tìm kiếm nhị phân (danh sách đã sắp xếp); nắm vững cơ chế cập nhật left, right, chỉ số giữa mid = (left + right) // 2 và cách so sánh a[mid] với giá trị cần tìm để thu hẹp nửa vùng tìm kiếm.',
-      competencies:
-        'Năng lực Tin học: Mô phỏng được từng bước thuật toán tìm kiếm nhị phân và cài đặt hàm tìm kiếm nhị phân bằng Python; đánh giá tốc độ vượt trội so với tìm kiếm tuần tự. Năng lực chung: Tư duy logic, chia để trị và giải quyết vấn đề.',
-      qualities:
-        'Cẩn thận khi kiểm tra điều kiện biên left <= right và cập nhật mid + 1 / mid - 1 để tránh lặp vô hạn.',
-    },
-    equipmentAndMaterials:
-      'SGK Tin học 11 định hướng Khoa học máy tính (Kết nối tri thức – Bài 19, Chủ đề 6), máy chiếu, trình mô phỏng tìm kiếm nhị phân từng bước và phiếu học tập.',
-    codeSnippet: [
-      'left, right = 0, len(a) - 1',
-      'while left <= right:',
-      '    mid = (left + right) // 2',
-      '    if a[mid] == target: return mid',
-      '    elif a[mid] < target: left = mid + 1',
-      '    else: right = mid - 1',
-    ],
-    defaultArray: [2, 4, 7, 10, 13, 16, 21, 25, 29, 32, 38],
-    activities: [
-      {
-        id: 'act-1',
-        order: 1,
-        title: 'Hoạt động 1: Khởi động (Mở đầu)',
-        duration: '7 phút',
-        objective:
-          'Học sinh tự khám phá tư tưởng chia đôi không gian tìm kiếm thông qua trò chơi đoán số hoặc tra từ điển đã xếp thứ tự.',
-        content:
-          'Tổ chức trò chơi đoán một số nguyên bí mật trong khoảng [1..100] chỉ dựa vào gợi ý "Lớn hơn" hoặc "Nhỏ hơn" với yêu cầu đoán ít lần nhất.',
-        product:
-          'Học sinh rút ra chiến lược chọn phần tử ở chính giữa đoạn đang xét thay vì dò tuần tự từ đầu dãy.',
-        organization: {
-          step1Transfer:
-            'Giáo viên nêu luật chơi đoán số từ 1 đến 100 và đặt câu hỏi: Làm thế nào để luôn đoán trúng trong tối đa 7 lượt?',
-          step2Execute:
-            'Học sinh thử đoán theo cặp trong 3 phút, rút kinh nghiệm sau mỗi lượt nhận phản hồi lớn hơn/nhỏ hơn.',
-          step3Report:
-            'Đại diện nhóm giải thích lý do chọn mốc 50 đầu tiên giúp loại bỏ ngay 50 khả năng.',
-          step4Conclude:
-            'Giáo viên liên hệ vào Bài 19 (Chủ đề 6, KHMT): Tư tưởng chia đôi lặp lại trên dãy đã sắp xếp chính là thuật toán Tìm kiếm nhị phân.',
-        },
-      },
-      {
-        id: 'act-2',
-        order: 2,
-        title: 'Hoạt động 2: Hình thành kiến thức mới',
-        duration: '18 phút',
-        objective:
-          'Trình bày được điều kiện dãy đã sắp xếp, công thức mid = (left + right) // 2 và quy tắc cập nhật left, right sau khi so sánh a[mid] với target.',
-        content:
-          'Theo dõi từng bước tìm giá trị target = 25 trên dãy đã sắp xếp a = [2, 4, 7, 10, 13, 16, 21, 25, 29, 32, 38]; phân tích 3 trường hợp a[mid] == target, a[mid] < target và a[mid] > target.',
-        product:
-          'Bảng vết thuật toán đầy đủ các giá trị left, right, mid, a[mid] và kết luận điều kiện dừng when left > right.',
-        organization: {
-          step1Transfer:
-            'Giáo viên khởi chạy mô phỏng trực quan trên dãy a = [2..38] với target = 25, yêu cầu học sinh tính mid = (left + right) // 2 ở mỗi bước.',
-          step2Execute:
-            'Học sinh quan sát vùng bị loại bỏ (làm mờ) sau mỗi phép so sánh a[mid] với target, tự giải thích vì sao phải gán left = mid + 1 hoặc right = mid - 1.',
-          step3Report:
-            'Học sinh báo cáo quá trình tìm ra 25 tại chỉ số 7 sau 3 lần cập nhật mid (5 -> 8 -> 6 -> 7).',
-          step4Conclude:
-            'Giáo viên chốt: Tìm kiếm nhị phân chỉ đúng trên dãy đã sắp xếp; mỗi bước loại bỏ một nửa vùng tìm kiếm nên tốc độ đạt O(log n).',
-        },
-      },
-      {
-        id: 'act-3',
-        order: 3,
-        title: 'Hoạt động 3: Luyện tập',
-        duration: '12 phút',
-        objective:
-          'Thực hành chạy tay thuật toán tìm kiếm nhị phân cho cả trường hợp tìm thấy và không tìm thấy (left > right), hoàn thành trắc nghiệm củng cố.',
-        content:
-          'Thử thay đổi target trên trình mô phỏng (10, 16, 38 và 15 không có trong dãy) và làm bộ câu hỏi trắc nghiệm có gợi ý.',
-        product:
-          'Kết quả thực hành trên trình mô phỏng và điểm số bài trắc nghiệm trực tuyến.',
-        organization: {
-          step1Transfer:
-            'Giáo viên yêu cầu học sinh thử nghiệm target = 15 (không có trong mảng) trên phân hệ Học sinh để quan sát điều kiện dừng left > right.',
-          step2Execute:
-            'Học sinh chạy mô phỏng từng bước và hoàn thành trắc nghiệm có sử dụng gợi ý tư duy khi cần.',
-          step3Report:
-            'Học sinh đối chiếu số bước tìm thấy giữa target = 16 (1 bước) và target = 38 (3 bước).',
-          step4Conclude:
-            'Giáo viên nhấn mạnh ý nghĩa phép chia lấy nguyên // 2 và sự cần thiết của việc sắp xếp dữ liệu trước khi tìm.',
-        },
-      },
-      {
-        id: 'act-4',
-        order: 4,
-        title: 'Hoạt động 4: Vận dụng',
-        duration: '8 phút',
-        objective:
-          'So sánh hiệu quả thực tế giữa tìm kiếm tuần tự và tìm kiếm nhị phân trên dữ liệu lớn (1.000.000 phần tử) và cài đặt hàm Python hoàn chỉnh.',
-        content:
-          'Một thư viện có 1.000.000 đầu sách đã đánh mã số tăng dần. Tính số phép so sánh tối đa của tìm kiếm tuần tự và tìm kiếm nhị phân; viết hàm binary_search(a, target).',
-        product:
-          'Lời giải chứng minh tối đa 20 phép so sánh (vì 2^20 = 1.048.576 > 1.000.000) cùng hàm binary_search(a, target) chạy đúng.',
-        organization: {
-          step1Transfer:
-            'Giáo viên giao nhiệm vụ vận dụng tính số bước tối đa trên 1.000.000 bản ghi và lưu ý chi phí duy trì thứ tự mảng.',
-          step2Execute:
-            'Học sinh ước lượng 2^k >= 1.000.000 và viết lại hàm binary_search.',
-          step3Report:
-            'Đại diện nhóm báo cáo kết quả 20 bước so với 1.000.000 bước của tìm kiếm tuần tự.',
-          step4Conclude:
-            'Giáo viên tổng kết Bài 19 và hướng dẫn tự đánh giá theo tiêu chí SGV.',
-        },
-      },
-    ],
-    quiz: [
-      {
-        id: 'q-bs-1',
-        question: 'Điều kiện tiên quyết để áp dụng thuật toán tìm kiếm nhị phân trên danh sách a là gì?',
-        options: [
-          'Danh sách phải có số lượng phần tử là số chẵn',
-          'Danh sách phải được sắp xếp theo thứ tự (tăng dần hoặc giảm dần)',
-          'Các phần tử trong danh sách đều phải là số dương',
-          'Danh sách không được chứa phần tử trùng nhau',
-        ],
-        correctIndex: 1,
-        hint: 'Để loại bỏ chắc chắn một nửa dãy sau khi so sánh với a[mid], các phần tử hai bên mid phải tuân theo trật tự xác định.',
-        explanation:
-          'Tìm kiếm nhị phân bắt buộc dãy đã được sắp xếp (tăng hoặc giảm dần) để khẳng định giá trị cần tìm chỉ có thể nằm ở nửa trái hoặc nửa phải.',
-        teacherNote:
-          'Nhắc học sinh kiểm tra dữ liệu đầu vào: nếu dãy chưa sắp xếp thì tìm kiếm nhị phân có thể trả về -1 dù phần tử có tồn tại.',
-      },
-      {
-        id: 'q-bs-2',
-        question: 'Với left = 0 và right = 10, chỉ số giữa mid = (left + right) // 2 bằng bao nhiêu?',
-        options: ['4', '5', '6', '5.5'],
-        correctIndex: 1,
-        hint: 'Toán tử // trong Python là phép chia lấy phần nguyên của (0 + 10) cho 2.',
-        explanation:
-          '(0 + 10) // 2 = 10 // 2 = 5. Chỉ số danh sách phải là số nguyên nên dùng // thay vì /.',
-        teacherNote:
-          'Lưu ý học sinh tránh dùng phép chia / vì trả về float 5.0 gây lỗi TypeError khi truy cập a[mid].',
-      },
-      {
-        id: 'q-bs-3',
-        question: 'Trên danh sách sắp xếp tăng dần, khi so sánh thấy a[mid] < target thì ta thu hẹp vùng tìm kiếm như thế nào?',
-        options: [
-          'Cập nhật right = mid - 1',
-          'Cập nhật left = mid + 1',
-          'Cập nhật left = mid',
-          'Kết luận không tìm thấy và dừng ngay',
-        ],
-        correctIndex: 1,
-        hint: 'Vì a[mid] nhỏ hơn target và dãy tăng dần, mọi phần tử từ left đến mid đều nhỏ hơn target.',
-        explanation:
-          'Ta loại bỏ toàn bộ nửa bên trái kể cả mid bằng cách dời biên trái sang mid + 1 (left = mid + 1).',
-        teacherNote:
-          'Giải thích vì sao không gán left = mid: khi left + 1 == right, mid == left nên gán left = mid sẽ gây lặp vô hạn.',
-      },
-      {
-        id: 'q-bs-4',
-        question: 'Điều kiện nào của vòng lặp while cho biết vẫn còn phần tử trong phạm vi để tìm kiếm nhị phân?',
-        options: ['left < right', 'left <= right', 'left != mid', 'a[mid] != target'],
-        correctIndex: 1,
-        hint: 'Khi vùng tìm kiếm thu hẹp còn đúng 1 phần tử (left bằng right), ta vẫn cần kiểm tra phần tử cuối cùng đó.',
-        explanation:
-          'Điều kiện lặp là left <= right (chấp nhận cả trường hợp left == right để kiểm tra phần tử duy nhất còn lại). Khi left > right thì thuật toán dừng và trả về -1.',
-        teacherNote:
-          'Nếu viết nhầm left < right sẽ bỏ sót phần tử khi left == right.',
-      },
-      {
-        id: 'q-bs-5',
-        question: 'Trên dãy 1.000 phần tử đã sắp xếp, tìm kiếm nhị phân cần tối đa xấp xỉ bao nhiêu lần lặp?',
-        options: ['500 lần', '100 lần', '10 lần', '1.000 lần'],
-        correctIndex: 2,
-        hint: 'Mỗi lần lặp chia đôi kích thước vùng tìm kiếm. Hãy tìm số mũ k nhỏ nhất sao cho 2^k >= 1000.',
-        explanation:
-          'Do 2^10 = 1024 >= 1000 nên tìm kiếm nhị phân chỉ cần tối đa 10 bước chia đôi để tìm ra hoặc kết luận không có.',
-        teacherNote:
-          'So sánh trực quan 10 bước với 1.000 bước của tìm kiếm tuần tự.',
-      },
-    ],
-    applicationSolution: {
-      problemTitle: 'Cài đặt hàm tìm kiếm nhị phân & So sánh hiệu năng 1.000.000 bản ghi',
-      suggestedCodeOrMethod: `def binary_search(a, target):
-    left, right = 0, len(a) - 1
-    while left <= right:
-        mid = (left + right) // 2
-        if a[mid] == target:
-            return mid
-        elif a[mid] < target:
-            left = mid + 1
-        else:
-            right = mid - 1
-    return -1
-
-# So sánh hiệu năng trên 1.000.000 đầu sách đã sắp xếp:
-# - Tìm kiếm tuần tự: tối đa 1.000.000 phép so sánh.
-# - Tìm kiếm nhị phân: do 2^20 = 1.048.576 > 1.000.000 => tối đa chỉ 20 phép so sánh!`,
-      gradingCriteria: [
-        'Khởi tạo đúng left = 0, right = len(a) - 1 và điều kiện while left <= right (2.5 điểm).',
-        'Tính đúng mid = (left + right) // 2 và cập nhật chính xác left = mid + 1, right = mid - 1 (3.5 điểm).',
-        'Tính đúng số phép so sánh tối đa trên 1.000.000 bản ghi là 20 bước (2^20 > 1.000.000) (2.5 điểm).',
-        'Nêu được điều kiện dữ liệu phải được sắp xếp (1.5 điểm).',
-      ],
-    },
-  },
 };
 
 const INITIAL_SDD_TEST_CASES: SddTestCase[] = [
   {
     id: 'TC-01',
-    title: 'Nạp bài giảng mẫu Tin học cấp 3',
+    title: 'Nạp bài giảng mẫu Tin học 10 – Bài 20',
     scenario:
-      'Mở ứng dụng lần đầu hoặc bấm nút "Bài giảng mẫu tâm đắc" (Câu lệnh lặp For / Tìm kiếm nhị phân).',
+      'Mở ứng dụng lần đầu hoặc bấm nút "Tin học 10 – Bài 20: Câu lệnh lặp For".',
     expectedResult:
       'Hiển thị đủ 4 hoạt động chuẩn Công văn 5512 (Mục tiêu, Nội dung, Sản phẩm, Tổ chức thực hiện), bộ mô phỏng trực quan và danh sách trắc nghiệm có gợi ý.',
     status: 'pending',
@@ -774,97 +559,6 @@ function buildForLoopSteps(
       statusText: `Hoàn thành · Tổng chẵn = ${tongChan}`,
     });
   }
-  return steps;
-}
-
-function buildBinarySearchSteps(arr: number[], target: number): SimulationStep[] {
-  const steps: SimulationStep[] = [];
-  let left = 0;
-  let right = arr.length - 1;
-  const eliminated = new Set<number>();
-
-  steps.push({
-    stepIndex: 0,
-    title: `Khởi tạo vùng tìm kiếm [0 .. ${right}] cho target = ${target}`,
-    codeLine: 0,
-    narration: `Bắt đầu tìm giá trị ${target} trên mảng đã sắp xếp gồm ${arr.length} phần tử. Đặt biên trái left bằng 0 và biên phải right bằng ${right}.`,
-    variables: { target, left, mid: '-', right, 'A[mid]': '-' },
-    activeIndices: arr.map((_, idx) => idx),
-    eliminatedIndices: [],
-    pointerLabels: { [left]: ['LEFT'], [right]: ['RIGHT'] },
-    statusText: `Phạm vi tìm kiếm: [${left} .. ${right}]`,
-  });
-
-  let foundIndex = -1;
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
-    const midVal = arr[mid];
-    const ptrs: Record<number, string[]> = {};
-    ptrs[left] = [...(ptrs[left] || []), 'L'];
-    ptrs[mid] = [...(ptrs[mid] || []), 'MID'];
-    ptrs[right] = [...(ptrs[right] || []), 'R'];
-
-    const activeRange: number[] = [];
-    for (let k = left; k <= right; k++) activeRange.push(k);
-
-    if (midVal === target) {
-      foundIndex = mid;
-      steps.push({
-        stepIndex: steps.length,
-        title: `Tính mid = ${mid} và phát hiện A[${mid}] == ${target}`,
-        codeLine: 3,
-        narration: `Chỉ số giữa mid bằng (${left} + ${right}) chia nguyên 2, được ${mid}. Giá trị A[${mid}] bằng ${midVal}, trùng khớp với ${target}. Thuật toán kết thúc và trả về vị trí ${mid}!`,
-        variables: { target, left, mid, right, 'A[mid]': midVal },
-        activeIndices: [mid],
-        eliminatedIndices: Array.from(eliminated),
-        pointerLabels: ptrs,
-        statusText: `Tìm thấy ${target} tại chỉ số ${mid}`,
-      });
-      break;
-    } else if (midVal < target) {
-      steps.push({
-        stepIndex: steps.length,
-        title: `So sánh A[${mid}] = ${midVal} < ${target} → Bỏ nửa trái`,
-        codeLine: 4,
-        narration: `Tại mid = ${mid}, giá trị A[mid] là ${midVal}, nhỏ hơn ${target}. Do mảng tăng dần, ta loại bỏ toàn bộ nửa bên trái từ ${left} đến ${mid} và cập nhật left = ${mid + 1}.`,
-        variables: { target, left, mid, right, 'A[mid]': midVal },
-        activeIndices: activeRange,
-        eliminatedIndices: Array.from(eliminated),
-        pointerLabels: ptrs,
-        statusText: `${midVal} < ${target}: Dời left = ${mid + 1}`,
-      });
-      for (let k = left; k <= mid; k++) eliminated.add(k);
-      left = mid + 1;
-    } else {
-      steps.push({
-        stepIndex: steps.length,
-        title: `So sánh A[${mid}] = ${midVal} > ${target} → Bỏ nửa phải`,
-        codeLine: 5,
-        narration: `Tại mid = ${mid}, giá trị A[mid] là ${midVal}, lớn hơn ${target}. Ta loại bỏ toàn bộ nửa bên phải từ ${mid} đến ${right} và cập nhật right = ${mid - 1}.`,
-        variables: { target, left, mid, right, 'A[mid]': midVal },
-        activeIndices: activeRange,
-        eliminatedIndices: Array.from(eliminated),
-        pointerLabels: ptrs,
-        statusText: `${midVal} > ${target}: Dời right = ${mid - 1}`,
-      });
-      for (let k = mid; k <= right; k++) eliminated.add(k);
-      right = mid - 1;
-    }
-  }
-
-  if (foundIndex === -1) {
-    steps.push({
-      stepIndex: steps.length,
-      title: `left (${left}) > right (${right}) → Không tìm thấy ${target}`,
-      codeLine: 1,
-      narration: `Hiện tại left bằng ${left} đã lớn hơn right bằng ${right}, vùng tìm kiếm rỗng. Thuật toán dừng lại và kết luận giá trị ${target} không tồn tại trong mảng.`,
-      variables: { target, left, mid: '-', right, 'A[mid]': 'Không có' },
-      activeIndices: [],
-      eliminatedIndices: arr.map((_, idx) => idx),
-      statusText: `Không tìm thấy ${target} (trả về -1)`,
-    });
-  }
-
   return steps;
 }
 
@@ -1145,31 +839,7 @@ function generateLessonFromResource(resource: UploadedResource, baseLesson: Less
     `Thực hành giải quyết bài toán áp dụng kiến thức trong ${resource.name}.`;
 
   const lowerAll = `${cleanTitle} ${text}`.toLowerCase();
-  const isBinarySearch = lowerAll.includes('nhị phân') || lowerAll.includes('binary search') || lowerAll.includes('mid');
   const isForLoop = lowerAll.includes('for') || lowerAll.includes('vòng lặp') || lowerAll.includes('range(');
-
-  if (isBinarySearch) {
-    const template = SAMPLE_LESSONS['binary-search'];
-    return {
-      ...template,
-      id: `custom-${resource.id}`,
-      title: cleanTitle ? `${cleanTitle}` : template.title,
-      sourceLabel: `Tài liệu tải lên: ${resource.name}`,
-      illustrationUrl: resource.imageDataUrl || template.illustrationUrl,
-      illustrationCaption: resource.imageDataUrl
-        ? `Ảnh học liệu tải lên: ${resource.name}`
-        : template.illustrationCaption,
-      equipmentAndMaterials: `${template.equipmentAndMaterials} Nguồn bổ sung: ${resource.name} (${resource.format}).`,
-      activities: template.activities.map((act, idx) =>
-        idx === 1
-          ? {
-              ...act,
-              content: `${act.content}\n\nTrích dẫn từ học liệu tải lên: "${keySnippet1}"`,
-            }
-          : act
-      ),
-    };
-  }
 
   if (isForLoop) {
     const template = SAMPLE_LESSONS['for-loop'];
@@ -1515,7 +1185,7 @@ function exportLessonToWordDoc(lesson: LessonData): void {
 // COMPONENT CHÍNH CỦA ỨNG DỤNG (SINGLE-FILE REACT APPLICATION)
 // ============================================================================
 
-const STORAGE_KEY_LESSON = 'hoclieu_5512_active_lesson_v2';
+const STORAGE_KEY_LESSON = 'hoclieu_5512_active_lesson_v3';
 const STORAGE_KEY_TESTS = 'hoclieu_5512_sdd_tests_v1';
 
 export default function App() {
@@ -1565,7 +1235,6 @@ export default function App() {
 
   // Trạng thái Phân hệ Học sinh: Mô phỏng & Trực quan
   const [forVariant, setForVariant] = useState<'sum' | 'divisor' | 'step'>('sum');
-  const [binaryTarget, setBinaryTarget] = useState<number>(25);
   const [currentStepIdx, setCurrentStepIdx] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [visualStageTab, setVisualStageTab] = useState<'interactive' | 'illustration'>('interactive');
@@ -1655,9 +1324,6 @@ export default function App() {
     if (lesson.simulationKind === 'for-loop') {
       return buildForLoopSteps(lesson.defaultArray, forVariant);
     }
-    if (lesson.simulationKind === 'binary-search') {
-      return buildBinarySearchSteps(lesson.defaultArray, binaryTarget);
-    }
     // Chế độ mô phỏng luồng kiến thức cho tài liệu do giáo viên tải lên
     return lesson.activities.map((act, idx) => ({
       stepIndex: idx,
@@ -1672,7 +1338,7 @@ export default function App() {
       activeIndices: [idx],
       statusText: `Đang trình chiếu ${act.title}`,
     }));
-  }, [lesson, forVariant, binaryTarget]);
+  }, [lesson, forVariant]);
 
   const safeStepIdx = Math.min(currentStepIdx, Math.max(0, simulationSteps.length - 1));
   const currentStep = simulationSteps[safeStepIdx] || simulationSteps[0];
@@ -1710,7 +1376,7 @@ export default function App() {
     if (!autoAudio) return;
     if (!currentStep?.narration) return;
     speakText(currentStep.narration);
-  }, [mode, autoAudio, safeStepIdx, lesson.id, forVariant, binaryTarget]);
+  }, [mode, autoAudio, safeStepIdx, lesson.id, forVariant]);
 
   // Bộ đếm tự động chạy Play/Pause cho trình mô phỏng
   useEffect(() => {
@@ -1737,8 +1403,8 @@ export default function App() {
     }
   }, [testCases]);
 
-  // Chọn nhanh Bài giảng mẫu tâm đắc
-  const handleSelectSampleLesson = (key: 'for-loop' | 'binary-search') => {
+  // Nạp bài giảng mẫu Tin học 10 – Bài 20
+  const handleSelectSampleLesson = () => {
     stopAudio();
     setIsPlaying(false);
     setCurrentStepIdx(0);
@@ -1747,8 +1413,8 @@ export default function App() {
     setQuizSubmitted(false);
     setInputError(null);
     setImageLoadFailed(false);
-    setLesson(SAMPLE_LESSONS[key]);
-    showToast(`Đã nạp bài giảng mẫu: ${SAMPLE_LESSONS[key].title}`);
+    setLesson(SAMPLE_LESSONS['for-loop']);
+    showToast(`Đã nạp bài giảng mẫu: ${SAMPLE_LESSONS['for-loop'].title}`);
   };
 
   // Xử lý tải file đa định dạng (.txt, .docx, .pdf, ảnh SGK)
@@ -2180,7 +1846,7 @@ export default function App() {
             </span>
             <button
               type="button"
-              onClick={() => handleSelectSampleLesson('for-loop')}
+              onClick={handleSelectSampleLesson}
               className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 lesson.id === SAMPLE_LESSONS['for-loop'].id
                   ? 'bg-sky-600 text-white border-sky-600'
@@ -2189,18 +1855,6 @@ export default function App() {
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Tin học 10 – Bài 20: Câu lệnh lặp For</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectSampleLesson('binary-search')}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                lesson.id === SAMPLE_LESSONS['binary-search'].id
-                  ? 'bg-sky-600 text-white border-sky-600'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              <Code2 className="w-3.5 h-3.5" />
-              <span>Tin học 11 – Bài 19: Tìm kiếm nhị phân</span>
             </button>
           </div>
         </div>
@@ -2454,7 +2108,7 @@ export default function App() {
                       localStorage.removeItem(STORAGE_KEY_LESSON);
                       setUploadedResource(null);
                       setUrlInput('');
-                      handleSelectSampleLesson('for-loop');
+                      handleSelectSampleLesson();
                     }}
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                   >
@@ -3012,34 +2666,6 @@ export default function App() {
                         </div>
                       )}
 
-                      {lesson.simulationKind === 'binary-search' && (
-                        <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                          <span className="text-xs font-semibold text-slate-700">
-                            Chọn giá trị cần tìm (target):
-                          </span>
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {[10, 16, 25, 38, 15].map((val) => (
-                              <button
-                                key={val}
-                                type="button"
-                                onClick={() => {
-                                  setBinaryTarget(val);
-                                  setCurrentStepIdx(0);
-                                  setIsPlaying(false);
-                                }}
-                                className={`px-2.5 py-1 text-xs font-mono font-semibold rounded-md border cursor-pointer ${
-                                  binaryTarget === val
-                                    ? 'bg-sky-600 text-white border-sky-600'
-                                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
-                                }`}
-                              >
-                                {val === 15 ? '15 (không có)' : val}
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
                       {/* Trình diễn mảng phần tử & con trỏ thuật toán */}
                       {lesson.simulationKind !== 'document-flow' ? (
                         <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
@@ -3071,12 +2697,8 @@ export default function App() {
                                   </div>
                                   <div
                                     className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-lg border font-mono text-sm font-bold transition-transform duration-150 ${
-                                      isActive && lesson.simulationKind === 'for-loop'
+                                      isActive
                                         ? 'bg-sky-600 text-white border-sky-700 scale-105'
-                                        : ptrs.includes('MID')
-                                        ? 'bg-amber-500 text-white border-amber-600 scale-105'
-                                        : isActive
-                                        ? 'bg-sky-50 text-sky-900 border-sky-400'
                                         : isEliminated
                                         ? 'bg-slate-100 text-slate-400 border-slate-200 opacity-50'
                                         : 'bg-white text-slate-800 border-slate-300'
@@ -3652,10 +3274,10 @@ export default function App() {
                       </div>
                       <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
                         <p className="font-bold text-slate-900 mb-1">
-                          2. Ngữ cảnh mẫu SGK Tin học THPT (KNTT)
+                          2. Ngữ cảnh mẫu SGK Tin học 10 (KNTT)
                         </p>
                         <p>
-                          Tích hợp sẵn 2 bài học chuẩn SGK Kết nối tri thức: Tin học 10 – Bài 20 (Câu lệnh lặp For, Chủ đề 5) và Tin học 11 – Bài 19 (Tìm kiếm nhị phân, Chủ đề 6 KHMT) để trải nghiệm ngay.
+                          Tích hợp sẵn bài học chuẩn SGK Kết nối tri thức: Tin học 10 – Bài 20 (Câu lệnh lặp For, Chủ đề 5) để giáo viên và học sinh trải nghiệm ngay.
                         </p>
                       </div>
                       <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg">
@@ -3734,7 +3356,7 @@ export default function App() {
                     <div className="divide-y divide-slate-200 border border-slate-200 rounded-lg">
                       {[
                         'Thiết kế giao diện điều hướng 3 phân hệ rõ ràng, chuẩn tiếng Việt',
-                        'Xây dựng dữ liệu mẫu Tin học 10 (Vòng lặp For) & Tin học 11 (Tìm kiếm nhị phân) đủ 4 hoạt động 5512',
+                        'Xây dựng dữ liệu mẫu Tin học 10 – Bài 20: Câu lệnh lặp For đủ 4 hoạt động 5512',
                         'Hoàn thiện bộ đọc tệp .txt, .docx, .pdf, ảnh xem trước và bộ phân tích link Google Drive',
                         'Xây dựng trình chỉnh sửa 5512 trực tiếp, tab Đáp án SGV và trình xuất file .doc chuẩn A4',
                         'Phát triển sân khấu mô phỏng từng bước kết hợp sơ đồ minh họa và Auto Audio tiếng Việt',
